@@ -14,7 +14,7 @@ Agencia de viajes con organizador: un globo terráqueo que giras y pellizcas con
 | `/login` | Entrar o crear cuenta con Google, Apple o correo; recuperar contraseña |
 | `/mfa` | Activar la app autenticadora (QR), códigos de respaldo y verificación en cada inicio de sesión |
 | `/mis-viajes` | Tus viajes guardados con progreso por colores y filtros |
-| `/viaje/[id]` | Revisar un viaje, fechas y viajeros |
+| `/viaje/[id]` | Organizador del viaje en seis pestañas con su color: Vuelos, Reservaciones, Checklist, Actividades, Costos y Compras |
 | `/lugar/[id]` | Ficha de un hotel, restaurante, bar, museo o lugar |
 | `/cuenta` | Perfil, seguridad, cuentas conectadas, cambiar contraseña, cerrar sesiones |
 
@@ -31,7 +31,7 @@ La seguridad vive en la base de datos: cada usuario solo ve sus propios viajes (
    npx supabase db push            # aplica supabase/migrations
    psql "$DATABASE_URL" -f supabase/seed.sql
    ```
-   O sin CLI: en **SQL Editor** pega y ejecuta `supabase/migrations/20261207000000_init.sql` y después `supabase/seed.sql`.
+   O sin CLI: en **SQL Editor** ejecuta, en este orden, `supabase/migrations/20261207000000_init.sql`, `supabase/migrations/20261208000000_organizador.sql` y `supabase/seed.sql`.
 
 ### 2. Login
 
@@ -70,7 +70,7 @@ npm run build && npm start
 ## Base de datos
 
 - **Catálogo** (`continents`, `cities`, `barrios`, `places`): lectura pública, con precios de ejemplo en USD. Solo Lisboa tiene mapa de barrios por ahora.
-- **Personal** (`profiles`, `trips`, `trip_items`): solo el dueño, y solo con verificación en dos pasos. El perfil se crea solo al registrarse.
+- **Personal** (`profiles`, `trips`, `trip_items` y las tablas del organizador: `trip_flights`, `trip_reservations`, `trip_checklist`, `trip_activities`, `trip_expenses`, `trip_purchases`): solo el dueño, y solo con verificación en dos pasos. El perfil se crea solo al registrarse.
 
 ## Pendiente
 

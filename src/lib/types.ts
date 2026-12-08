@@ -16,5 +16,5 @@ export interface Catalog { continents: Continent[]; cities: City[]; barrios: Bar
 export interface TripItem { id: string; place_id: string; day: number | null }
 export interface Trip {
   id: string; city_id: string; status: 'idea' | 'plan' | 'booked' | 'past'; start_date: string | null; end_date: string | null;
-  travelers: number; flight_option: FlightOption | null; updated_at: string; trip_items: TripItem[];
+  travelers: number; currency: 'USD' | 'MXN' | 'EUR'; flight_option: FlightOption | null; updated_at: string; trip_items: TripItem[];
 }

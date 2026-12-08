@@ -22,7 +22,7 @@ export async function getCatalog(): Promise<Catalog> {
   };
 }
 
-export const TRIP_SELECT = 'id, city_id, status, start_date, end_date, travelers, flight_option, updated_at, trip_items(id, place_id, day)';
+export const TRIP_SELECT = 'id, city_id, status, start_date, end_date, travelers, currency, flight_option, updated_at, trip_items(id, place_id, day)';
 
 export async function getMyTrips(): Promise<Trip[]> {
   const supabase = await supabaseServer();
